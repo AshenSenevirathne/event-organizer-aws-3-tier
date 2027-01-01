@@ -33,7 +33,6 @@ Open http://localhost:8080. `docker compose down` stops it; add `-v` to also del
 
 ## AWS notes
 
-- To deploy to ECS, follow [infra/README.md](infra/README.md).
 - Load balancer health checks: `/` for the frontend, `/api/health` for the backend.
 - Security groups: internet → public load balancer → frontend:8080 → backend:5000 → RDS:5432.
 - nginx looks up the `BACKEND_URL` hostname only at startup, so that name must resolve before the

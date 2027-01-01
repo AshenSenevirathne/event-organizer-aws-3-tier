@@ -48,8 +48,16 @@ variable "az_count" {
   default     = 2
 }
 
+# The app has no sign-in, so everyone who finds its address can add events. With your own
+# IP address here, only you can open it.
+variable "allowed_cidr" {
+  description = "Who can open the app. Use your own IP (x.x.x.x/32) while testing."
+  type        = string
+  default     = "0.0.0.0/0"
+}
+
 ###############################################################################
-# Container images (stored in ECR, see README.md)
+# Container images (stored in ECR)
 ###############################################################################
 
 # Push the images with this tag. main.tf then looks up the exact image behind it.
@@ -204,12 +212,7 @@ variable "db_multi_az" {
 # The slashes have no special meaning. They only keep the names tidy:
 # environment/app/purpose.
 variable "secret_name" {
-  description = <<-EOT
-    Name of the Secrets Manager secret holding DB credentials.
-    NOTE: if a secret with this name already exists (e.g. you created prod/app/db
-    by hand), either import it (see README) or change this name, otherwise
-    `terraform apply` fails with an "already exists" error.
-  EOT
+  description = "Name of the Secrets Manager secret. It must not exist yet."
   type        = string
   default     = "prod/app/db"
 }

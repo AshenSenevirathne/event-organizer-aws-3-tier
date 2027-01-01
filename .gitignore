@@ -1,0 +1,14 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# Node.js
+node_modules/
+dist/
+
+# Local settings and system files
+.env
+*.log
+.DS_Store
